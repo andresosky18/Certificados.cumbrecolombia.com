@@ -1,0 +1,30 @@
+RewriteEngine On
+RewriteBase /
+
+
+RewriteRule ^public/?$ index.php [L]
+
+
+RewriteCond %{REQUEST_URI} ^/public/(resultados|examenes|resultadosexamenes|anclajes|resultadosanclajes|equipos|resultadosequipos)\.php [NC]
+RewriteRule ^public/(.*)$ /$1 [R=301,L]
+
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^/.]+)$ $1.php [L]
+
+
+RewriteRule ^resultados/?$ resultados.php [L]
+RewriteRule ^examenes/?$ examenes.php [L]
+RewriteRule ^resultadosexamenes/?$ resultadosexamenes.php [L]
+RewriteRule ^anclajes/?$ anclajes.php [L]
+RewriteRule ^resultadosanclajes/?$ resultadosanclajes.php [L]
+RewriteRule ^equipos/?$ equipos.php [L]
+RewriteRule ^resultadosequipos/?$ resultadosequipos.php [L]
+
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+
